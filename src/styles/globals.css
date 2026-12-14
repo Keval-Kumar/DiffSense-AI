@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  }
+}
+
+/* Glassmorphism & SaaS Surfaces */
+.glass-card {
+  @apply bg-white/80 dark:bg-[#0d1226]/75 backdrop-blur-xl border border-slate-200/80 dark:border-white/[0.08] shadow-lg dark:shadow-2xl;
+}
+
+.glass-card-hover {
+  @apply transition-all duration-300 hover:border-violet-500/40 dark:hover:border-violet-400/35 hover:shadow-glow-violet;
+}
+
+.gradient-text {
+  @apply bg-gradient-to-r from-violet-400 via-cyan-300 to-blue-400 bg-clip-text text-transparent;
+}
+
+.gradient-text-light {
+  @apply bg-gradient-to-r from-violet-600 via-cyan-600 to-blue-600 dark:from-violet-400 dark:via-cyan-300 dark:to-blue-400 bg-clip-text text-transparent;
+}
+
+/* Subtle animated ambient grid */
+.bg-grid-pattern {
+  background-image: linear-gradient(to right, rgba(139, 92, 246, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(6, 182, 212, 0.05) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+/* Custom sleek scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(139, 92, 246, 0.25);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(139, 92, 246, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
